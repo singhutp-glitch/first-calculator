@@ -12,6 +12,24 @@ function multiply(a,b)
 function division(a,b)
 { return a/b;}
 
+function operate(opt ,opd1,opd2)
+{
+    if(opt==="+") 
+    {
+        return add(opd1,opd2);
+    }
+    else if(opt==="-")
+    {
+        return subtract(opd1,opd2);
+    }
+    else if(opt==="*")
+    {
+        return multiply(opd1,opd2);
+    }
+    else if(opt==="/")
+    {
+        return division(opd1,opd2);
+    }
+}
 //main
-
-console.log(`${add(10,5)} ${subtract(10,5)} ${multiply(10,5)} ${division(10,5)}`);
+console.log(operate("+",10,5));
