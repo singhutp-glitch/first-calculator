@@ -9,7 +9,20 @@ function update_screen(text)
     screendiv.textContent=text;
     
 }
+function compute(text)
+{
+    let opt_index;
+    let opts=["+","-","*","/"];
+    for(let i=0;i<text.length;i++)
+    {
 
+        if(opts.includes(text[i]))
+        {
+            screen_text=operate(text[i],+text.slice(0,i),+text.slice(i+1));
+            break;
+        }
+    }
+}
 function add(a,b)
 { return a+b;}
 
@@ -44,6 +57,7 @@ function operate(opt ,opd1,opd2)
 //main
 
 let screen_text="";
+let opt_count=0;
 update_screen(screen_text);
 const btndiv=document.querySelector(".buttons");
 const numdiv=document.querySelector(".numbers");
@@ -62,13 +76,23 @@ btndiv.addEventListener("click",function getdata(e){
     
     let tar=e.target;
     let data=tar.textContent;
-    if(data!="clear")
+
+    if(tar.classList.contains("opt"))
     {
-        screen_text+=data;
+        opt_count++;
+        if(opt_count>1)
+        {
+            compute(screen_text);
+        }
     }
-    else
+    if(data==="clear")
     {
         screen_text=""
+        opt_count=0;
+    }
+    else 
+    {
+        screen_text+=data;
     }
 
     update_screen(screen_text);
