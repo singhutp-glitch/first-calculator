@@ -1,14 +1,13 @@
 console.log("hello");
+//essential decarations
+const screendiv=document.querySelector(".screen");
+
 //functions
-function update_screen(text,screen)
+function update_screen(text)
 {
-    if(text)
-    {    
-        screen.textContent=text;
-    }
-    else{
-        screen.textContent="123";
-    }
+    
+    screendiv.textContent=text;
+    
 }
 
 function add(a,b)
@@ -43,15 +42,15 @@ function operate(opt ,opd1,opd2)
     }
 }
 //main
-console.log(operate("+",10,5));
-let screen_text="123";
+
+let screen_text="";
+update_screen(screen_text);
 const btndiv=document.querySelector(".buttons");
 const numdiv=document.querySelector(".numbers");
 const optdiv=document.querySelector(".operators");
 const otherdiv=document.querySelector(".other");
-const screendiv=document.querySelector(".screen");
+const clearbtn=document.querySelector("#clear");
 
-update_screen(screen_text,screendiv);
 for(let i=0;i<10;i++)
 {
     const num=document.createElement("div");
@@ -60,8 +59,17 @@ for(let i=0;i<10;i++)
 }
 
 btndiv.addEventListener("click",function getdata(e){
+    
     let tar=e.target;
     let data=tar.textContent;
-    screen_text+=data;
-    update_screen(screen_text,screendiv);
+    if(data!="clear")
+    {
+        screen_text+=data;
+    }
+    else
+    {
+        screen_text=""
+    }
+
+    update_screen(screen_text);
 })
