@@ -2,7 +2,7 @@ body{
     display: flex;
     justify-content: center;
 }
-.container, .screen, .buttons, .operators, .other {
+.container, .buttons {
     border:solid;
 }
 .container{
@@ -17,7 +17,7 @@ body{
     height: 100px;
     margin:20px;
     background-color: rgb(112, 106, 106);
-    font-size: 70px;
+    font-size: 40px;
 }
 .buttons{
     display: flex;
