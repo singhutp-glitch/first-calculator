@@ -1,6 +1,56 @@
 body{
-    outline: auto;
+    display: flex;
+    justify-content: center;
 }
 .container, .screen, .buttons, .operators, .other {
     border:solid;
 }
+.container{
+    height: 650px;
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(35, 33, 33);
+    border-radius: 10px;
+}
+.screen{
+    height: 100px;
+    margin:20px;
+    background-color: rgb(112, 106, 106);
+    font-size: 70px;
+}
+.buttons{
+    display: flex;
+    flex: 1 0 auto;
+}
+.operators{
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    justify-content: space-between;
+}
+.btn{
+    background-color:rgb(0, 138, 136);
+    color: white;
+    flex:1 0 auto;
+    font-size: 30px;
+    margin:10px;
+    border-radius: 10px;
+    text-align: center;
+    padding-top: 20px;
+    
+    
+}
+.numbers{
+    display: flex;
+    flex-direction: column;
+    flex: 3 0 auto;
+    justify-content: space-between;
+
+    
+}
+.row1, .row2, .row3, .row4, .row5{
+    display: flex;
+    justify-content: space-between;
+    flex:1 0 auto;
+} 

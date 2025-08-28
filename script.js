@@ -80,12 +80,6 @@ const optdiv=document.querySelector(".operators");
 const otherdiv=document.querySelector(".other");
 const clearbtn=document.querySelector("#clear");
 
-for(let i=0;i<10;i++)
-{
-    const num=document.createElement("div");
-    num.textContent=i;
-    numdiv.appendChild(num);
-}
 
 btndiv.addEventListener("click",function getdata(e){
     
